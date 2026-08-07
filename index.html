@@ -7495,6 +7495,11 @@ function App() {
   const [animalParaVer, setAnimalParaVer]         = useState(null);
   const isMobile = useIsMobile();
 
+  useEffect(() => {
+    const l = document.getElementById("loading");
+    if (l) l.style.display = "none";
+  }, []);
+
   // Fincas disponibles para el usuario activo
   const misFinczas = currentUser
     ? fincas.filter(f => currentUser.fincas?.includes(f.id) || currentUser.rol==="superadmin")
@@ -7749,11 +7754,6 @@ function App() {
 // Mount app
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
-// Hide loading
-setTimeout(() => {
-  const l = document.getElementById("loading");
-  if (l) l.style.display = "none";
-}, 100);
 </script>
 
 </body>
